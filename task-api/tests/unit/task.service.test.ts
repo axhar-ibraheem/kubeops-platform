@@ -39,7 +39,7 @@ describe("TaskService", () => {
     it("should return an empty array when no tasks exist", async () => {
       const tasks = await taskService.getAll();
 
-      expect(tasks).toEqual(["some unexpected value"]);
+      expect(tasks).toEqual([]);
     });
   });
 
