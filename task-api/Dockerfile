@@ -28,12 +28,17 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
+# Upgrade Alpine packages to receive available security fixes
+RUN apk upgrade --no-cache
+
 # Copy dependency manifests.
 COPY package*.json ./
 
 # Install production dependencies only.
 RUN npm ci --omit=dev \
-    && npm cache clean --force
+    && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm \
+    && rm -f /usr/local/bin/npm /usr/local/bin/npx
 
 # Copy compiled application from the build stage.
 COPY --from=build /app/dist ./dist
