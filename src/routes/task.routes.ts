@@ -1,10 +1,8 @@
 import { Router } from "express";
-
 import { TaskService, type TaskStatus } from "../services/task.service.js";
 
-const router = Router();
-
 export function createTaskRoutes(taskService: TaskService) {
+  const router = Router();
   router.get("/", async (_req, res, next) => {
     try {
       res.json(await taskService.getAll());
